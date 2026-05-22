@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a3d4f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nicalapia">
+<meta name="application-name" content="Nicalapia">
+<meta name="description" content="Recetas frescas con los mejores pescados y mariscos de Nicaragua.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<title>Nicalapia — Recetas del Mar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{--ocean:#0a3d4f;--deep:#061f28;--teal:#1a7a8a;--aqua:#2bbcd4;--sand:#f5ede0;--cream:#fdf8f2;--gold:#c9933a;--text:#1c1c1c;--muted:#6b7c82;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+
+  /* ── HEADER ── */
+  header{background:var(--deep);position:relative;overflow:hidden;}
+  .header-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 40%,rgba(26,122,138,.35) 0%,transparent 70%),radial-gradient(ellipse 50% 80% at 10% 80%,rgba(43,188,212,.15) 0%,transparent 60%);}
+  .wave-divider{position:absolute;bottom:-1px;left:0;width:100%;line-height:0;}
+  .header-inner{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:60px 40px 110px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px;}
+  .brand-tag{font-size:11px;letter-spacing:4px;font-weight:500;color:var(--aqua);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+  .brand-tag::before{content:'';display:block;width:30px;height:1px;background:var(--aqua);}
+  header h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:700;color:#fff;line-height:1.05;letter-spacing:-1px;}
+  header h1 em{font-style:italic;color:var(--aqua);}
+  .header-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;color:rgba(255,255,255,.55);margin-top:16px;max-width:440px;line-height:1.7;}
+  .header-fish{font-size:7rem;opacity:.12;transform:scaleX(-1);animation:float 5s ease-in-out infinite;line-height:1;}
+  @keyframes float{0%,100%{transform:scaleX(-1) translateY(0)}50%{transform:scaleX(-1) translateY(-12px)}}
+
+  /* ── NAV ── */
+  .category-nav{background:var(--ocean);position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(0,0,0,.2);}
+  .category-nav-inner{max-width:1100px;margin:0 auto;padding:0 40px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;}
+  .category-nav-inner::-webkit-scrollbar{display:none;}
+  .cat-btn{background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:1.5px;font-weight:500;text-transform:uppercase;color:rgba(255,255,255,.5);padding:16px 22px;white-space:nowrap;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;}
+  .cat-btn:hover,.cat-btn.active{color:var(--aqua);border-bottom-color:var(--aqua);}
+
+  /* ── MAIN ── */
+  main{max-width:1100px;margin:0 auto;padding:70px 40px;}
+
+  /* ── FEATURED ── */
+  .featured{display:grid;grid-template-columns:1fr 1fr;border-radius:20px;overflow:hidden;margin-bottom:80px;box-shadow:0 20px 60px rgba(10,61,79,.12);}
+  .featured-img{min-height:480px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+  .featured-img::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1' fill='%23ffffff' fill-opacity='0.06'/%3E%3C/svg%3E") repeat;}
+  .featured-emoji{font-size:9rem;filter:drop-shadow(0 10px 30px rgba(0,0,0,.3));animation:float 6s ease-in-out infinite;position:relative;z-index:1;}
+  .featured-badge{position:absolute;top:24px;left:24px;background:var(--gold);color:#fff;font-size:10px;letter-spacing:2px;font-weight:500;text-transform:uppercase;padding:6px 14px;border-radius:20px;z-index:2;}
+  .featured-content{background:var(--ocean);color:#fff;padding:50px 48px;display:flex;flex-direction:column;justify-content:center;}
+  .recipe-category{font-size:10px;letter-spacing:3px;font-weight:500;text-transform:uppercase;color:var(--aqua);margin-bottom:14px;}
+  .featured-content h2{font-family:'Playfair Display',serif;font-size:2.2rem;line-height:1.2;font-weight:700;margin-bottom:14px;}
+  .featured-content p{font-size:.95rem;line-height:1.75;color:rgba(255,255,255,.65);margin-bottom:30px;}
+  .meta-row{display:flex;gap:24px;margin-bottom:36px;}
+  .meta-item{display:flex;flex-direction:column;gap:4px;}
+  .meta-label{font-size:9px;letter-spacing:2px;font-weight:500;text-transform:uppercase;color:rgba(255,255,255,.35);}
+  .meta-value{font-size:.9rem;font-weight:500;color:rgba(255,255,255,.85);}
+  .btn-ver{display:inline-flex;align-items:center;gap:10px;background:var(--aqua);color:var(--deep);font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:1.5px;font-weight:600;text-transform:uppercase;padding:14px 28px;border-radius:40px;border:none;cursor:pointer;transition:background .2s,transform .2s;align-self:flex-start;}
+  .btn-ver:hover{background:#fff;transform:translateY(-2px);}
+
+  /* ── VIDEO SECTION ── */
+  .video-section{margin-bottom:80px;}
+  .section-title{display:flex;align-items:baseline;gap:20px;margin-bottom:36px;}
+  .section-title h3{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:var(--ocean);}
+  .section-title span{font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;}
+  .video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .video-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(10,61,79,.08);transition:transform .3s,box-shadow .3s;}
+  .video-card:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(10,61,79,.14);}
+  .video-card:first-child{grid-column:1/3;}
+  .video-wrapper{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;}
+  .video-wrapper iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;}
+  .video-label{padding:14px 18px;background:var(--ocean);color:#fff;}
+  .video-label .vcat{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--aqua);margin-bottom:4px;}
+  .video-label .vtitle{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;line-height:1.3;}
+
+  /* ── RECIPE GRID ── */
+  .recipe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:80px;}
+  .recipe-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(10,61,79,.07);transition:transform .3s,box-shadow .3s;cursor:pointer;display:flex;flex-direction:column;}
+  .recipe-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(10,61,79,.14);}
+  .card-img{height:180px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;overflow:hidden;}
+  .card-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,rgba(0,0,0,.08));}
+  .card-body{padding:22px 24px 26px;flex:1;display:flex;flex-direction:column;}
+  .card-cat{font-size:9px;letter-spacing:2.5px;font-weight:600;text-transform:uppercase;color:var(--teal);margin-bottom:8px;}
+  .card-body h4{font-family:'Playfair Display',serif;font-size:1.15rem;line-height:1.35;font-weight:700;color:var(--ocean);margin-bottom:10px;}
+  .card-body p{font-size:.85rem;line-height:1.65;color:var(--muted);margin-bottom:20px;flex:1;}
+  .card-footer{display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid rgba(10,61,79,.07);}
+  .card-stats{display:flex;gap:14px;}
+  .stat{font-size:11px;color:var(--muted);}
+  .difficulty{font-size:10px;letter-spacing:1px;font-weight:600;text-transform:uppercase;padding:4px 10px;border-radius:20px;}
+  .diff-facil{background:#e6f7f0;color:#1a8c5a;}
+  .diff-medio{background:#fff3e0;color:#c97a00;}
+
+  /* ── MODAL ── */
+  .modal-overlay{position:fixed;inset:0;background:rgba(6,31,40,.75);backdrop-filter:blur(4px);z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .25s;}
+  .modal-overlay.open{opacity:1;pointer-events:all;}
+  .modal{background:#fff;border-radius:24px;width:100%;max-width:700px;max-height:90vh;overflow-y:auto;transform:translateY(20px);transition:transform .3s;scrollbar-width:thin;}
+  .modal-overlay.open .modal{transform:translateY(0);}
+  .modal-header{padding:36px 40px 30px;position:relative;}
+  .modal-emoji{font-size:3.5rem;margin-bottom:12px;display:block;}
+  .modal-header h2{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:#fff;line-height:1.2;margin-bottom:8px;}
+  .modal-header p{font-size:.9rem;color:rgba(255,255,255,.6);line-height:1.6;}
+  .modal-close{position:absolute;top:20px;right:20px;background:rgba(255,255,255,.15);border:none;cursor:pointer;width:36px;height:36px;border-radius:50%;color:#fff;font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+  .modal-close:hover{background:rgba(255,255,255,.3);}
+  .modal-meta{display:flex;gap:20px;padding:20px 40px;border-bottom:1px solid #f0f0f0;flex-wrap:wrap;}
+  .modal-meta-item{display:flex;flex-direction:column;gap:3px;}
+  .modal-meta-item .label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+  .modal-meta-item .value{font-weight:600;font-size:.9rem;color:var(--ocean);}
+  .modal-body{padding:30px 40px 40px;display:grid;grid-template-columns:1fr 1fr;gap:36px;}
+  .modal-body h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--ocean);margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--aqua);display:inline-block;}
+  .ingredients-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .ingredients-list li{font-size:.88rem;line-height:1.5;color:var(--text);padding:8px 12px;background:var(--sand);border-radius:8px;display:flex;align-items:flex-start;gap:8px;}
+  .ingredients-list li::before{content:'▸';color:var(--teal);font-size:.7rem;margin-top:2px;flex-shrink:0;}
+  .steps-list{list-style:none;display:flex;flex-direction:column;gap:14px;}
+  .steps-list li{font-size:.88rem;line-height:1.65;color:var(--text);display:flex;gap:14px;align-items:flex-start;}
+  .step-num{background:var(--ocean);color:#fff;font-size:.7rem;font-weight:700;min-width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+  .tip-box{grid-column:1/-1;background:linear-gradient(135deg,rgba(10,61,79,.05),rgba(43,188,212,.08));border-left:3px solid var(--aqua);border-radius:0 10px 10px 0;padding:16px 20px;font-size:.85rem;line-height:1.65;color:var(--ocean);}
+  .tip-box strong{display:block;margin-bottom:4px;color:var(--teal);font-size:.8rem;letter-spacing:1px;text-transform:uppercase;}
+
+  /* ── FOOTER ── */
+  footer{background:var(--deep);color:rgba(255,255,255,.4);text-align:center;padding:40px;font-size:.8rem;line-height:1.8;}
+  footer strong{color:var(--aqua);}
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:900px){
+    .video-grid{grid-template-columns:1fr 1fr;}
+    .video-card:first-child{grid-column:1/-1;}
+    .recipe-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:600px){
+    .header-inner{grid-template-columns:1fr;padding:50px 20px 90px;}
+    .header-fish{display:none;}
+    main{padding:40px 16px;}
+    .featured{grid-template-columns:1fr;}
+    .featured-img{min-height:220px;}
+    .featured-content{padding:30px 22px;}
+    .video-grid,.recipe-grid{grid-template-columns:1fr;}
+    .video-card:first-child{grid-column:auto;}
+    .modal-body{grid-template-columns:1fr;}
+    .modal-body,.modal-header,.modal-meta{padding-left:20px;padding-right:20px;}
+    .category-nav-inner{padding:0 16px;}
+  }
+
+  .fade-in{opacity:0;transform:translateY(24px);animation:fadeUp .5s ease forwards;}
+  @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+
+  /* ── SPLASH SCREEN ── */
+  #splash {
+    position:fixed; inset:0; z-index:9999;
+    background: #061f28;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    transition: opacity .5s ease, visibility .5s ease;
+  }
+  #splash.hide { opacity:0; visibility:hidden; pointer-events:none; }
+  #splash img { width:160px; animation: splashPulse 1.2s ease-in-out infinite; }
+  #splash p { color: rgba(43,188,212,.8); font-family:'DM Sans',sans-serif;
+    font-size:12px; letter-spacing:3px; text-transform:uppercase; margin-top:28px; }
+  @keyframes splashPulse { 0%,100%{opacity:.7;transform:scale(.97)} 50%{opacity:1;transform:scale(1.03)} }
+
+  /* ── INSTALL BANNER ── */
+  #install-banner {
+    position:fixed; bottom:0; left:0; right:0; z-index:500;
+    background: #0a3d4f;
+    border-top: 2px solid #2bbcd4;
+    padding:16px 24px;
+    display:flex; align-items:center; gap:16px;
+    transform: translateY(100%);
+    transition: transform .35s ease;
+    box-shadow: 0 -4px 24px rgba(0,0,0,.3);
+  }
+  #install-banner.show { transform: translateY(0); }
+  #install-banner img { width:44px; height:44px; border-radius:10px; flex-shrink:0; }
+  #install-banner .ib-text { flex:1; }
+  #install-banner .ib-title { color:#fff; font-family:'DM Sans',sans-serif; font-weight:600; font-size:.9rem; }
+  #install-banner .ib-sub { color:rgba(255,255,255,.55); font-size:.75rem; margin-top:2px; }
+  #install-banner .ib-btn {
+    background:#2bbcd4; color:#061f28; border:none; cursor:pointer;
+    font-family:'DM Sans',sans-serif; font-weight:700; font-size:.8rem;
+    padding:10px 20px; border-radius:24px; white-space:nowrap;
+    letter-spacing:.5px; text-transform:uppercase;
+  }
+  #install-banner .ib-close {
+    background:none; border:none; color:rgba(255,255,255,.4);
+    cursor:pointer; font-size:1.3rem; padding:4px 8px; flex-shrink:0;
+  }
+</style>
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash">
+  <img src="icon-512.png" alt="Nicalapia">
+  <p>Cargando recetas&hellip;</p>
+</div>
+
+<!-- INSTALL BANNER -->
+<div id="install-banner">
+  <img src="apple-touch-icon.png" alt="Nicalapia">
+  <div class="ib-text">
+    <div class="ib-title">Agregar a tu pantalla de inicio</div>
+    <div class="ib-sub">Accede a las recetas sin internet</div>
+  </div>
+  <button class="ib-btn" id="install-btn">Instalar</button>
+  <button class="ib-close" id="install-close">✕</button>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-bg"></div>
+  <div class="header-inner">
+    <div>
+      <div class="brand-tag">Nicaraguan Tilapia S.A.</div>
+      <h1>Del Mar<br>a tu <em>Mesa</em></h1>
+      <p class="header-sub">Recetas frescas y auténticas con los mejores pescados y mariscos del mar de Nicaragua.</p>
+    </div>
+    <div class="header-fish">🐟</div>
+  </div>
+  <div class="wave-divider">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#fdf8f2"/>
+    </svg>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="category-nav">
+  <div class="category-nav-inner">
+    <button class="cat-btn active" onclick="filterRecipes('todas',this)">Todas</button>
+    <button class="cat-btn" onclick="filterRecipes('robalo',this)">Róbalo</button>
+    <button class="cat-btn" onclick="filterRecipes('mero',this)">Mero</button>
+    <button class="cat-btn" onclick="filterRecipes('pargo',this)">Pargo</button>
+    <button class="cat-btn" onclick="filterRecipes('corvina',this)">Corvina</button>
+    <button class="cat-btn" onclick="filterRecipes('camarones',this)">Camarones</button>
+    <button class="cat-btn" onclick="filterRecipes('mariscos',this)">Mix de Mariscos</button>
+    <button class="cat-btn" onclick="filterRecipes('pulpo',this)">Pulpo</button>
+    <button class="cat-btn" onclick="filterRecipes('calamar',this)">Calamar</button>
+    <button class="cat-btn" onclick="filterRecipes('sopas',this)">Sopas & Caldos</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- FEATURED -->
+  <div class="featured">
+    <div class="featured-img" style="background:linear-gradient(135deg,#7b1200 0%,#c04a00 50%,#e08020 100%)">
+      <div class="featured-badge">⭐ Receta Estrella</div>
+      <div class="featured-emoji">🐠</div>
+    </div>
+    <div class="featured-content">
+      <div class="recipe-category">Pargo Entero · Tradición Nica</div>
+      <h2>Pargo a la Típitapa</h2>
+      <p>El plato más emblemático de Nicaragua. Pargo entero frito crujiente, bañado con la salsa típitapa de tomate, cebolla y chiltoma. Tradición pura desde Tipitapa hasta tu mesa.</p>
+      <div class="meta-row">
+        <div class="meta-item"><span class="meta-label">Tiempo</span><span class="meta-value">35 min</span></div>
+        <div class="meta-item"><span class="meta-label">Porciones</span><span class="meta-value">2 personas</span></div>
+        <div class="meta-item"><span class="meta-label">Dificultad</span><span class="meta-value">Fácil</span></div>
+      </div>
+      <button class="btn-ver" onclick="openModal(8)">
+        Ver Receta Completa
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- VIDEO SECTION -->
+  <div class="video-section">
+    <div class="section-title">
+      <h3>Videos de Inspiración</h3>
+      <span>paso a paso</span>
+    </div>
+    <div class="video-grid">
+
+      <div class="video-card">
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/Zm-06FcXJl8" title="Pargo a la Típitapa" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-label">
+          <div class="vcat">Pargo · Tradición</div>
+          <div class="vtitle">Pargo a la Típitapa — Recetas Nicas</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/XQ5m6h_ephM" title="Ceviche de Corvina" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-label">
+          <div class="vcat">Corvina · Fresco</div>
+          <div class="vtitle">Ceviche de Corvina con Leche de Tigre</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/rAbeLpMWhpI" title="Pulpo a la Gallega" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-label">
+          <div class="vcat">Pulpo · Clásico</div>
+          <div class="vtitle">Pulpo a la Gallega — Paso a Paso</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/fKwYlj1YLL4" title="Calamares a la Romana" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-label">
+          <div class="vcat">Calamar · Crujiente</div>
+          <div class="vtitle">Calamares a la Romana Perfectos</div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-wrapper">
+          <iframe src="https://www.youtube.com/embed/Twn2KGNuZSM" title="Arroz con Mariscos" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="video-label">
+          <div class="vcat">Mix de Mariscos</div>
+          <div class="vtitle">Arroz con Mariscos — Mar en un Plato</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RECIPE GRID -->
+  <div class="section-title">
+    <h3>Todas las Recetas</h3>
+    <span id="count-label">12 recetas</span>
+  </div>
+  <div class="recipe-grid" id="recipeGrid"></div>
+
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<footer>
+  <p><strong>Nicalapia, S.A.</strong> · Nicaraguan Tilapia S.A.</p>
+  <p>Del mar de Nicaragua, directo a tu mesa · <strong>nicalapia.com</strong></p>
+</footer>
+
+<script>
+const R = [
+  /* 0 */ {cat:'robalo',catLabel:'Filete de Róbalo',emoji:'🐟',bg:'linear-gradient(135deg,#0a3d4f,#1a7a8a)',
+    name:'Róbalo a la Mantequilla con Ajo',
+    desc:'Filete dorado en mantequilla con ajo criollo, limón y hierbas frescas. Elegante y listo en 20 minutos.',
+    tiempo:'20 min',porciones:'4',dificultad:'Fácil',dc:'diff-facil',
+    ing:['4 filetes de róbalo Nicalapia (180 g c/u)','4 cdas de mantequilla sin sal','5 dientes de ajo picados finamente','Jugo de 1 limón','2 cdas de perejil fresco picado','1 cda de tomillo fresco','Sal y pimienta al gusto','1 cda de aceite de oliva'],
+    paso:['Secar bien los filetes con papel absorbente. Sazonar con sal y pimienta.','Calentar aceite de oliva en sartén grande a fuego medio-alto.','Sellar los filetes 3–4 min por lado hasta dorar. Retirar y reservar.','Bajar el fuego, agregar mantequilla y ajo. Cocinar 1 min hasta fragante.','Añadir jugo de limón, tomillo y la mitad del perejil.','Regresar los filetes; bañar con la salsa 1 min más.','Servir con el perejil restante y gajos de limón.'],
+    tip:'Seca muy bien el filete antes de cocinar: garantiza ese dorado perfecto. El róbalo es delicado — no lo sobre-cocines.'},
+
+  /* 1 */ {cat:'robalo',catLabel:'Filete de Róbalo',emoji:'🌿',bg:'linear-gradient(135deg,#0a3d4f,#2d7a60)',
+    name:'Róbalo al Vapor con Jengibre y Cebollín',
+    desc:'Técnica oriental aplicada al róbalo nica: vapor aromático que resalta su textura sedosa.',
+    tiempo:'25 min',porciones:'2',dificultad:'Fácil',dc:'diff-facil',
+    ing:['2 filetes de róbalo Nicalapia (200 g c/u)','3 cm de jengibre fresco en láminas','4 tallos de cebollín','3 cdas de salsa de soya baja en sodio','1 cda de aceite de ajonjolí','1 chile dulce rojo en julianas','Jugo de 1 limón','Sal al gusto'],
+    paso:['Colocar los filetes en un plato apto para vapor. Sazonar con sal y limón.','Cubrir con láminas de jengibre, cebollín y chile dulce.','Llevar agua a hervor; colocar el plato en la vaporera.','Cocinar al vapor 10–12 min con tapa hasta que el filete esté opaco.','Calentar el aceite de ajonjolí hasta humear.','Retirar el jengibre, verter la soya y el aceite caliente sobre el pescado.','Servir inmediatamente con arroz blanco.'],
+    tip:'El aceite de ajonjolí bien caliente volcado al final crea un efecto "sizzle" que despierta todos los aromas. No saltes ese paso.'},
+
+  /* 2 */ {cat:'mero',catLabel:'Filete de Mero',emoji:'🍋',bg:'linear-gradient(135deg,#3d2200,#c9933a)',
+    name:'Mero a la Plancha con Salsa Criolla',
+    desc:'La textura firme del mero resiste la plancha bien caliente. Con salsa criolla nicaragüense vibrante.',
+    tiempo:'25 min',porciones:'4',dificultad:'Fácil',dc:'diff-facil',
+    ing:['4 filetes de mero Nicalapia (200 g c/u)','2 tomates maduros en cubos','1 cebolla blanca picada fina','1 chile dulce verde en brunoise','3 dientes de ajo picados','Jugo de 2 limones + 1 naranja agria','2 cdas de aceite de oliva','Culantro fresco, sal y pimienta'],
+    paso:['Preparar la salsa criolla: mezclar tomate, cebolla, chile dulce, ajo, limón, naranja agria, culantro y sal. Marinar 20 min.','Sazonar los filetes con sal, pimienta y limón.','Calentar plancha de hierro a fuego muy alto hasta que humee.','Agregar aceite y sellar los filetes 4–5 min por lado sin moverlos.','El mero debe tener un costado bien dorado.','Retirar y reposar 2 min.','Cubrir con la salsa criolla y servir con patacones o arroz.'],
+    tip:'La plancha debe estar realmente muy caliente. Una plancha tibia hace que el mero se pegue y pierda su costra perfecta.'},
+
+  /* 3 */ {cat:'mero',catLabel:'Filete de Mero',emoji:'🌮',bg:'linear-gradient(135deg,#2d1a00,#a06020)',
+    name:'Tacos de Mero con Slaw y Chipotle',
+    desc:'Filete de mero empanizado y crujiente con slaw de repollo morado, aguacate y salsa chipotle casera.',
+    tiempo:'30 min',porciones:'4',dificultad:'Medio',dc:'diff-medio',
+    ing:['4 filetes de mero Nicalapia en tiras','8 tortillas de maíz pequeñas','1 taza de repollo morado rallado fino','2 cdas mayonesa + 1 cda crema','1 aguacate maduro','1 chile chipotle en adobo + 2 cdas del adobo','Jugo de 2 limones','Harina sazonada, 1 huevo, pan rallado','Aceite para freír, culantro, sal'],
+    paso:['Preparar slaw: repollo + mayonesa + crema + limón + sal. Refrigerar 20 min.','Salsa chipotle: licuar chipotle + adobo + mayonesa + limón.','Empanizar tiras de mero: harina → huevo batido → pan rallado.','Freír a 175°C unos 3–4 min hasta dorar. Escurrir.','Calentar tortillas en el comal 30 seg por lado.','Armar tacos: tortilla + mero + slaw + aguacate.','Terminar con salsa chipotle, culantro y limón.'],
+    tip:'El slaw mejora si lo preparás 30 min antes: el repollo se ablanda y los sabores se integran mucho mejor.'},
+
+  /* 4 */ {cat:'pargo',catLabel:'Filete de Pargo',emoji:'🍳',bg:'linear-gradient(135deg,#1a3d1a,#4a8a4a)',
+    name:'Filete de Pargo Frito con Patacones',
+    desc:'La combinación más nica: filete de pargo dorado sobre patacones crujientes con chimichurri de culantro.',
+    tiempo:'35 min',porciones:'4',dificultad:'Fácil',dc:'diff-facil',
+    ing:['4 filetes de pargo Nicalapia','4 plátanos verdes para patacones','1 taza de harina de trigo','1 cdita comino · 1 cdita ajo en polvo · 1 cdita paprika ahumada','Aceite para freír','1 manojo de culantro + 3 dientes ajo + 1 chile','Jugo de 1 limón, sal y pimienta'],
+    paso:['Chimichurri: licuar culantro, ajo, chile, limón, aceite y sal.','Sazonar filetes con comino, ajo en polvo, paprika, sal y pimienta. Reposar 10 min.','Cortar plátanos en ruedas de 3 cm. Freír a fuego medio 3 min.','Aplastar cada rueda y volver a freír 2 min hasta dorar. Salar.','Pasar filetes de pargo por harina sazonada. Freír 3–4 min por lado.','Escurrir sobre papel absorbente.','Servir los filetes sobre los patacones con chimichurri.'],
+    tip:'No presiones el filete sobre la sartén mientras se cocina. Déjalo tranquilo y se formará sola una costra perfecta.'},
+
+  /* 5 */ {cat:'sopas',catLabel:'Sopas & Caldos',emoji:'🍲',bg:'linear-gradient(135deg,#1a4a2e,#2d8a5e)',
+    name:'Sopa de Mariscos con Filete de Pargo',
+    desc:'Caldo aromático con filete de pargo, camarones, maíz y verduras criollas. El calor del hogar nicaragüense.',
+    tiempo:'50 min',porciones:'6',dificultad:'Medio',dc:'diff-medio',
+    ing:['300 g filete de pargo Nicalapia en trozos','250 g camarones medianos','2 mazorcas de maíz en ruedas','2 plátanos verdes en trozos','2 yucas medianas peladas','1 chayote en cubos','1 cebolla, 2 tomates, 1 chile dulce, 3 dientes de ajo','Achiote, culantro, sal al gusto','2 litros de agua o caldo de pescado'],
+    paso:['Sofreír cebolla, ajo, tomate y chile dulce con achiote 5 min.','Agregar agua o caldo. Llevar a hervor.','Incorporar yuca, plátano y maíz. Cocinar 20 min.','Añadir chayote. Continuar 8 min más.','Agregar trozos de pargo. Cocinar 5 min.','Incorporar camarones los últimos 3 min.','Rectificar sal. Servir con culantro fresco y limón.'],
+    tip:'Agrega las proteínas al final: primero el pargo, luego los camarones. Así cada elemento conserva su textura perfecta.'},
+
+  /* 6 */ {cat:'corvina',catLabel:'Filete de Corvina',emoji:'🐠',bg:'linear-gradient(135deg,#0a3d4f,#2bbcd4)',
+    name:'Ceviche de Corvina Estilo Nicalapia',
+    desc:'La corvina tiene un sabor marino intenso que brilla en el ceviche. Marinada en limón con cebolla, tomate y culantro.',
+    tiempo:'1h 15 min',porciones:'6',dificultad:'Fácil',dc:'diff-facil',
+    ing:['500 g filete de corvina Nicalapia muy fresca','1 taza de jugo de limón recién exprimido','1 cebolla blanca grande picada finamente','3 tomates maduros sin semillas en cubos','1 chile dulce rojo en brunoise','1 manojo de culantro fresco picado','1 pepino pelado en cubos pequeños','Sal y pimienta al gusto','Tostadas o galletas de soda para servir'],
+    paso:['Cortar el filete de corvina en cubos de 1.5 cm. Colocar en bowl no metálico.','Cubrir completamente con el jugo de limón. Tapar.','Refrigerar 1 hora hasta que el pescado esté "cocido" por el ácido.','Preparar los vegetales y picar el culantro.','Escurrir el 70% del jugo de limón del pescado.','Mezclar la corvina con cebolla, tomate, chile, pepino y culantro.','Ajustar sal y pimienta. Servir frío con tostadas.'],
+    tip:'Para suavizar el sabor marino intenso de la corvina, enjuaga la cebolla picada en agua fría 5 min antes de agregar. Equilibra perfectamente los sabores.'},
+
+  /* 7 */ {cat:'corvina',catLabel:'Filete de Corvina',emoji:'🫙',bg:'linear-gradient(135deg,#2d1a4a,#6a3a9a)',
+    name:'Corvina al Horno con Costra de Hierbas',
+    desc:'Filete de corvina horneado con costra aromática de pan rallado, ajo y hierbas. Crujiente por fuera, jugoso por dentro.',
+    tiempo:'30 min',porciones:'4',dificultad:'Fácil',dc:'diff-facil',
+    ing:['4 filetes de corvina Nicalapia','3/4 taza de pan rallado fino','3 dientes de ajo rallados','2 cdas de perejil fresco picado','1 cda de tomillo seco','Ralladura y jugo de 1 limón','3 cdas de aceite de oliva extra virgen','Sal, pimienta negra y paprika al gusto'],
+    paso:['Precalentar el horno a 200°C. Engrasar una fuente con aceite.','Mezclar pan rallado, ajo, perejil, tomillo, ralladura de limón, paprika, sal y pimienta.','Agregar el aceite hasta obtener consistencia arenosa húmeda.','Colocar los filetes de corvina en la fuente. Rociar con limón.','Presionar la costra de hierbas sobre cada filete.','Hornear 15–18 min hasta que la costra esté dorada.','Servir de inmediato con vegetales asados o ensalada verde.'],
+    tip:'La costra debe quedar bien adherida antes de hornear — presiónala con los dedos. No cubras el molde: el calor directo crea esa textura crujiente perfecta.'},
+
+  /* 8 */ {cat:'pargo',catLabel:'Pargo Entero',emoji:'🐠',bg:'linear-gradient(135deg,#7b1200,#c04a00,#e08020)',
+    name:'Pargo Entero a la Típitapa',
+    desc:'El plato más emblemático de Nicaragua. Pargo entero frito crujiente bañado con la salsa típitapa de tomate, cebolla y chiltoma.',
+    tiempo:'35 min',porciones:'2',dificultad:'Fácil',dc:'diff-facil',
+    ing:['1 pargo entero de 500–700 g limpio y descamado','1 taza de harina de maíz o pan molido sazonado','1 cdita ajo en polvo · sal · pimienta','2 tomates maduros picados','1 cebolla blanca en juliana','1 chiltoma (chile dulce) en tiras','2 dientes de ajo','3 cdas de salsa de tomate · 1 cda salsa inglesa','Jugo de 1 limón · aceite para freír'],
+    paso:['Hacer 3 cortes diagonales a cada lado del pargo. Sazonar con sal, pimienta y ajo en polvo.','Mezclar harina de maíz con sal. Empanizar bien el pargo cubriendo toda la superficie.','Freír en aceite abundante bien caliente hasta dorar completamente, unos 5–7 min por lado.','En sartén aparte sofreír cebolla, chiltoma y ajo en juliana 3 min.','Agregar tomate. Sofreír 2 min más.','Incorporar salsa de tomate, salsa inglesa y jugo de limón. Cocinar 3 min a fuego medio.','Bañar el pargo frito con la salsa caliente. Servir con arroz blanco y tostones.'],
+    tip:'La clave es el aceite bien caliente antes de meter el pargo. Si el aceite está frío, el pargo absorbe grasa y pierde esa costra crujiente que lo hace irresistible.'},
+
+  /* 9 */ {cat:'mariscos',catLabel:'Mix de Mariscos',emoji:'🦐',bg:'linear-gradient(135deg,#0a3d4f,#1a7a8a,#2bbcd4)',
+    name:'Arroz con Mix de Mariscos al Estilo Nica',
+    desc:'Arroz con achiote cargado de camarones, calamar, pulpo y corvina. El sabor del mar nicaragüense en cada cucharada.',
+    tiempo:'45 min',porciones:'6',dificultad:'Medio',dc:'diff-medio',
+    ing:['2 tazas de arroz largo','200 g camarones medianos pelados','150 g calamar en anillos','150 g pulpo precocido en trozos','150 g filete de corvina Nicalapia en cubos','1 cebolla · 3 dientes ajo · 1 chile dulce · 2 tomates','1 cdita de achiote · 1 cdita de comino · sal al gusto','4 tazas de caldo de pescado o agua','Culantro fresco · jugo de limón para servir'],
+    paso:['Sofreír cebolla, ajo, chile dulce y tomate en aceite con achiote y comino 5 min.','Agregar el arroz y nacarar 2 min revolviendo constantemente.','Incorporar el caldo caliente. Llevar a hervor.','Bajar el fuego al mínimo, tapar y cocinar 15 min.','Agregar la corvina y el pulpo. Cocinar 4 min más.','Incorporar el calamar y los camarones. Tapar y cocinar 3 min más sin revolver.','Dejar reposar 5 min con el fuego apagado. Servir con culantro fresco y limón.'],
+    tip:'Nunca revuelvas el arroz durante la cocción o quedará pegajoso. La última vez que mezclas es antes de tapar. Respeta los tiempos de cada proteína — los camarones y el calamar siempre van al último.'},
+
+  /* 10 */ {cat:'pulpo',catLabel:'Pulpo',emoji:'🐙',bg:'linear-gradient(135deg,#4a0a2a,#9a1a5a)',
+    name:'Pulpo al Ajillo con Papas',
+    desc:'Pulpo tierno salteado con abundante ajo, aceite de oliva y paprika. Un clásico del mar que impresiona sin esfuerzo.',
+    tiempo:'1h 10 min',porciones:'4',dificultad:'Medio',dc:'diff-medio',
+    ing:['1 kg de pulpo fresco o descongelado','3 papas medianas peladas y en rodajas','8 dientes de ajo laminados','5 cdas de aceite de oliva extra virgen','1 cdita de paprika ahumada','1/2 cdita de paprika picante (opcional)','Sal gruesa al gusto · perejil fresco · limón'],
+    paso:['Congelar el pulpo 48 h de antemano para ablandar las fibras. Descongelar en refrigerador.','Hervir agua con sal. "Asustar" el pulpo: sumergirlo 3 veces antes de dejarlo cocinar.','Cocer el pulpo a fuego medio 40–50 min hasta que un palillo entre sin resistencia.','Cocer las papas en el mismo caldo 15 min. Escurrir y reservar.','Cortar los tentáculos en trozos de 2 cm.','En sartén caliente dorar el ajo en aceite de oliva 1 min. Agregar el pulpo y saltear 3 min.','Servir sobre las papas, rociar con paprika, sal gruesa y aceite de oliva. Terminar con limón.'],
+    tip:'La técnica del "susto" es fundamental: sumerge el pulpo en agua hirviendo 3 veces rápidas antes de dejarlo cocer. Esto evita que la piel se caiga y hace que los tentáculos queden rizados y presentables.'},
+
+  /* 11 */ {cat:'calamar',catLabel:'Calamar',emoji:'🦑',bg:'linear-gradient(135deg,#0a2a4a,#0a5a8a)',
+    name:'Calamares a la Romana con Alioli',
+    desc:'Anillos de calamar en un rebozado ligero y crujiente, servidos con alioli de ajo asado. Irresistibles.',
+    tiempo:'25 min',porciones:'4',dificultad:'Fácil',dc:'diff-facil',
+    ing:['600 g de calamar limpio en anillos','1 taza de harina de trigo · 1 cdita de levadura en polvo','1/2 taza de agua fría con gas (o cerveza muy fría)','Sal · pimienta · pizca de paprika','Aceite neutro para freír en abundancia','3 dientes de ajo · 1/2 taza de mayonesa · jugo de limón','Perejil y limón para servir'],
+    paso:['Hacer el alioli: tostar el ajo en horno 20 min hasta blando, aplastar y mezclar con mayonesa y limón.','Escurrir los anillos de calamar y secar muy bien con papel absorbente.','Mezclar harina, levadura, paprika y sal. Agregar el agua con gas fría de golpe. Mezclar lo mínimo — la masa debe quedar grumosa, eso es lo correcto.','Calentar aceite a 180°C en olla profunda.','Pasar los anillos por la masa; sacudir el exceso.','Freír en tandas pequeñas 2–3 min hasta dorar. No llenar la olla o la temperatura baja.','Escurrir en papel, salar de inmediato y servir con alioli y gajos de limón.'],
+    tip:'El secreto del rebozado perfecto son dos cosas: el agua bien fría (o cerveza fría) y no batir de más. Los grumos en la masa crean esas burbujas crujientes que distinguen a los calamares buenos de los excepcionales.'},
+
+  /* 12 */ {cat:'camarones',catLabel:'Camarones',emoji:'🦐',bg:'linear-gradient(135deg,#7b2d00,#c9933a)',
+    name:'Camarones al Ajillo Nicaragüense',
+    desc:'Camarones jugosos salteados con abundante ajo, chile y un toque de cerveza negra.',
+    tiempo:'15 min',porciones:'3',dificultad:'Fácil',dc:'diff-facil',
+    ing:['500 g de camarones medianos pelados y desvenados','8 dientes de ajo laminados','1/4 taza de aceite de oliva','1 chile jalapeño en rodajas','1/2 taza de cerveza negra','Jugo de 1 limón','Sal gruesa al gusto','Pan artesanal para acompañar'],
+    paso:['Calentar el aceite a fuego medio. Agregar ajo laminado.','Dorar el ajo 2 min sin quemar — color dorado pálido.','Subir el fuego a alto. Agregar camarones y chile.','Saltear 2 min por lado hasta que los camarones estén rosados.','Verter la cerveza negra. Dejar reducir 1–2 min.','Terminar con jugo de limón y sal gruesa.','Servir directo en la sartén con pan crujiente.'],
+    tip:'No sobre-cocines los camarones: en cuanto cambien de gris a rosado brillante, ya están listos. Cada segundo extra los hace más gomosos.'},
+];
+
+function renderGrid(filter='todas'){
+  const grid=document.getElementById('recipeGrid');
+  const filtered=filter==='todas'?R:R.filter(r=>r.cat===filter);
+  document.getElementById('count-label').textContent=`${filtered.length} receta${filtered.length!==1?'s':''}`;
+  grid.innerHTML=filtered.map((r,i)=>`
+    <div class="recipe-card fade-in" style="animation-delay:${i*.07}s" onclick="openModal(${r.id??i})">
+      <div class="card-img" style="background:${r.bg}"><span style="filter:drop-shadow(0 4px 12px rgba(0,0,0,.3))">${r.emoji}</span></div>
+      <div class="card-body">
+        <div class="card-cat">${r.catLabel}</div>
+        <h4>${r.name}</h4>
+        <p>${r.desc}</p>
+        <div class="card-footer">
+          <div class="card-stats"><span class="stat">🕐 ${r.tiempo}</span><span class="stat">👥 ${r.porciones}</span></div>
+          <span class="difficulty ${r.dc}">${r.dificultad}</span>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+// assign ids
+R.forEach((r,i)=>r.id=i);
+
+function filterRecipes(cat,btn){
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGrid(cat);
+}
+
+function openModal(id){
+  const r=R[id];
+  document.getElementById('modalContent').innerHTML=`
+    <div class="modal-header" style="background:${r.bg}">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <span class="modal-emoji">${r.emoji}</span>
+      <div class="recipe-category" style="color:rgba(255,255,255,.5)">${r.catLabel}</div>
+      <h2>${r.name}</h2><p>${r.desc}</p>
+    </div>
+    <div class="modal-meta">
+      <div class="modal-meta-item"><span class="label">Tiempo total</span><span class="value">🕐 ${r.tiempo}</span></div>
+      <div class="modal-meta-item"><span class="label">Porciones</span><span class="value">👥 ${r.porciones} personas</span></div>
+      <div class="modal-meta-item"><span class="label">Dificultad</span><span class="value">${r.dificultad}</span></div>
+    </div>
+    <div class="modal-body">
+      <div><h3>Ingredientes</h3><ul class="ingredients-list">${r.ing.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      <div><h3>Preparación</h3><ol class="steps-list">${r.paso.map((p,i)=>`<li><span class="step-num">${i+1}</span><span>${p}</span></li>`).join('')}</ol></div>
+      <div class="tip-box"><strong>💡 Consejo del Chef</strong>${r.tip}</div>
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function handleOverlayClick(e){if(e.target===document.getElementById('modalOverlay'))closeModal();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+renderGrid();
+</script>
+
+<script>
+// ── SERVICE WORKER ──
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js')
+      .then(r => console.log('SW registered'))
+      .catch(e => console.log('SW error', e));
+  });
+}
+
+// ── SPLASH ──
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('splash').classList.add('hide');
+  }, 1200);
+});
+
+// ── INSTALL PROMPT ──
+let deferredPrompt;
+const banner  = document.getElementById('install-banner');
+const installBtn = document.getElementById('install-btn');
+const closeBtn   = document.getElementById('install-close');
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  setTimeout(() => banner.classList.add('show'), 3000);
+});
+
+installBtn.addEventListener('click', async () => {
+  banner.classList.remove('show');
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  deferredPrompt = null;
+});
+
+closeBtn.addEventListener('click', () => {
+  banner.classList.remove('show');
+  sessionStorage.setItem('install-dismissed','1');
+});
+
+// ── URL PARAMS: allow ?cat=pargo to auto-filter ──
+const urlParams = new URLSearchParams(window.location.search);
+const catParam  = urlParams.get('cat');
+if (catParam) {
+  window.addEventListener('DOMContentLoaded', () => {
+    const btn = document.querySelector(`.cat-btn[onclick*="${catParam}"]`);
+    if (btn) btn.click();
+  });
+}
+</script>
+</body>
+</html>
